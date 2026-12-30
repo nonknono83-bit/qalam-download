@@ -11,7 +11,7 @@ jobs:
       - name: Join and verify
         run: |
           set -e
-          cat apk-part-00 apk-part-01 apk-part-02 apk-part-03 apk-part-04 apk-part-05 apk-part-06 apk-part-07 apk-part-08 apk-part-09 apk-part-10 > Qalam-Studio-2-0.2.35.apk
+          cat "apk-part-00 (3)" apk-part-01 apk-part-02 apk-part-03 apk-part-04 apk-part-05 apk-part-06 apk-part-07 apk-part-08b "apk-part-09 (3)" apk-part-10 > Qalam-Studio-2-0.2.35.apk
           ls -l Qalam-Studio-2-0.2.35.apk
           echo "a49e97c06ab590c2d766fe0abe38694dccfeabb934b84bd4911b5c513df9f1ac  Qalam-Studio-2-0.2.35.apk" | sha256sum -c -
       - name: Publish release
