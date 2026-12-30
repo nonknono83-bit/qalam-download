@@ -1,0 +1,24 @@
+name: release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and verify
+        run: |
+          set -e
+          cat signed-part0 signed-part1 signed-part2 > Qalam-Studio-2-0.2.35.apk
+          ls -l Qalam-Studio-2-0.2.35.apk
+          echo "a49e97c06ab590c2d766fe0abe38694dccfeabb934b84bd4911b5c513df9f1ac  Qalam-Studio-2-0.2.35.apk" | sha256sum -c -
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.2.35 "Qalam-Studio-2-0.2.35.apk" \
+            --title "Qalam Studio 2 — 0.2.35" \
+            --notes "Qalam Studio 2, version 0.2.35 (versionCode 37), package io.qalam.studio.v2." \
+            --latest
