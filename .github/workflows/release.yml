@@ -11,7 +11,7 @@ jobs:
       - name: Join and verify
         run: |
           set -e
-          cat signed-part0 signed-part1 signed-part2 > Qalam-Studio-2-0.2.35.apk
+          ls apk-part-* | sort -V | xargs cat > Qalam-Studio-2-0.2.35.apk
           ls -l Qalam-Studio-2-0.2.35.apk
           echo "a49e97c06ab590c2d766fe0abe38694dccfeabb934b84bd4911b5c513df9f1ac  Qalam-Studio-2-0.2.35.apk" | sha256sum -c -
       - name: Publish release
